@@ -1,6 +1,6 @@
-# backup.sh
+# Website Backup Script
 
-A simple Bash script for website backups. It archives `/var/www` to `/backup` and sends an email report.
+`backup.sh` is a simple Bash script for website backups. It saves the website files from `/var/www` into a `.tar.gz` archive in `/backup` and sends an email report.
 
 ## Features
 
@@ -12,6 +12,7 @@ A simple Bash script for website backups. It archives `/var/www` to `/backup` an
 
 - Linux (tested on Debian 12 and Ubuntu 22.04)
 - Bash 4 or newer
+- Git (to clone the repository): `sudo apt install -y git`
 - `tar` and `gzip` (installed on most systems)
 - `mailutils` for email reports (optional)
 - Root access (`sudo`) to read `/var/www` and write to `/backup`
@@ -158,6 +159,26 @@ Or choose a folder in your home directory:
 ```bash
 BACKUP_DIR=~/backup ./backup.sh
 ```
+
+## More Information
+
+- [Cron how-to (Ubuntu)](https://help.ubuntu.com/community/CronHowto): how to run the script on a schedule
+- [GNU tar manual](https://www.gnu.org/software/tar/manual/): how to work with archives
+- [mailutils manual](https://mailutils.org/manual/mailutils.html): how to set up email
+- [Bash reference manual](https://www.gnu.org/software/bash/manual/bash.html)
+
+## Contributing
+
+Do you want to suggest a change?
+
+1. Open an [issue](https://github.com/m1fky/backup-sh/issues) and describe the problem or the idea.
+2. Or fork the repository, make your change in a new branch and open a pull request.
+3. Please test the script before you send a pull request:
+
+   ```bash
+   bash -n backup.sh
+   SOURCE_DIR=/tmp/test-www BACKUP_DIR=/tmp/test-backup ./backup.sh --no-mail
+   ```
 
 ## Contact
 
